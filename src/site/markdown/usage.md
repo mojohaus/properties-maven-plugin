@@ -1,8 +1,3 @@
-title: Usage
-author:
-- Zarar Siddiqi
-date: 2007-07-18
-
 Usage
 =====
 
