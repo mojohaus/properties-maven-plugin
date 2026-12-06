@@ -28,7 +28,7 @@
   </parent>
 
   <artifactId>properties-maven-plugin</artifactId>
-  <version>1.5.0</version>
+  <version>1.5.1-SNAPSHOT</version>
 
   <packaging>maven-plugin</packaging>
 
@@ -74,7 +74,7 @@
   <scm>
     <connection>scm:git:https://github.com/mojohaus/properties-maven-plugin.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/mojohaus/properties-maven-plugin.git</developerConnection>
-    <tag>1.5.0</tag>
+    <tag>master</tag>
     <url>https://github.com/mojohaus/properties-maven-plugin/tree/master</url>
   </scm>
   <issueManagement>
@@ -91,7 +91,7 @@
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
     <recommendedJavaBuildVersion>11</recommendedJavaBuildVersion>
     <scmpublish.content>target/staging/${project.artifactId}</scmpublish.content>
-    <project.build.outputTimestamp>2026-12-06T01:19:14Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-06T01:19:28Z</project.build.outputTimestamp>
   </properties>
 
   <dependencies>
