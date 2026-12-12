@@ -1,9 +1,9 @@
 package org.codehaus.mojo.properties;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Arrays;
@@ -40,7 +40,8 @@ class ReadPropertiesMojoTest {
 
     @Test
     void readPropertiesWithoutKeyprefix() throws Exception {
-        try (FileReader fr = new FileReader(getPropertyFileForTesting())) {
+        try (BufferedReader fr =
+                Files.newBufferedReader(getPropertyFileForTesting().toPath(), StandardCharsets.ISO_8859_1)) {
             // load properties directly for comparison later
             Properties testProperties = new Properties();
             testProperties.load(fr);
@@ -65,8 +66,10 @@ class ReadPropertiesMojoTest {
     void readPropertiesWithKeyprefix() throws Exception {
         String keyPrefix = "testkey-prefix.";
 
-        try (FileReader fs1 = new FileReader(getPropertyFileForTesting(keyPrefix));
-                FileReader fs2 = new FileReader(getPropertyFileForTesting())) {
+        try (BufferedReader fs1 = Files.newBufferedReader(
+                        getPropertyFileForTesting(keyPrefix).toPath(), StandardCharsets.ISO_8859_1);
+                BufferedReader fs2 =
+                        Files.newBufferedReader(getPropertyFileForTesting().toPath(), StandardCharsets.ISO_8859_1)) {
             Properties testPropertiesWithoutPrefix = new Properties();
             testPropertiesWithoutPrefix.load(fs2);
 
@@ -160,7 +163,7 @@ class ReadPropertiesMojoTest {
         File testPropertyFile = getPropertyFileForTesting();
         // load properties directly for comparison later
         Properties testProperties = new Properties();
-        testProperties.load(new FileReader(testPropertyFile));
+        testProperties.load(Files.newBufferedReader(testPropertyFile.toPath(), StandardCharsets.ISO_8859_1));
 
         // Existing property value should be overridden
         projectStub.getProperties().put("test.property2", "old-value");
@@ -186,7 +189,7 @@ class ReadPropertiesMojoTest {
         File testPropertyFile = getPropertyFileForTesting();
         // load properties directly for comparison later
         Properties testProperties = new Properties();
-        testProperties.load(new FileReader(testPropertyFile));
+        testProperties.load(Files.newBufferedReader(testPropertyFile.toPath(), StandardCharsets.ISO_8859_1));
 
         // Existing property should keep the value
         testProperties.put("test.property2", "old-value");
@@ -332,7 +335,7 @@ class ReadPropertiesMojoTest {
     private File getPropertyFileForTesting(String keyPrefix) throws IOException {
         File f = File.createTempFile("prop-test", ".properties");
         f.deleteOnExit();
-        FileWriter writer = new FileWriter(f);
+        Writer writer = Files.newBufferedWriter(f.toPath(), StandardCharsets.ISO_8859_1);
         String prefix = keyPrefix;
         if (prefix == null) {
             prefix = "";

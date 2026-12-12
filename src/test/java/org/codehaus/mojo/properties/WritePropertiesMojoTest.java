@@ -1,7 +1,7 @@
 package org.codehaus.mojo.properties;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -50,7 +50,7 @@ class WritePropertiesMojoTest {
 
         writeProjectProperties.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
@@ -68,7 +68,7 @@ class WritePropertiesMojoTest {
         writeProjectProperties.setIncludedPropertyKeys(Collections.singleton(includedKey));
         writeProjectProperties.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
@@ -87,7 +87,7 @@ class WritePropertiesMojoTest {
         writeProjectProperties.setExcludedPropertyKeys(Collections.singleton(excludedKey));
         writeProjectProperties.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
@@ -165,7 +165,7 @@ class WritePropertiesMojoTest {
     }
 
     private Properties readWritten() throws IOException {
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties written = new Properties();
             written.load(fr);
             return written;
