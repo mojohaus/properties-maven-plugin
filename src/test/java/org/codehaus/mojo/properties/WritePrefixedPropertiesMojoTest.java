@@ -1,7 +1,9 @@
 package org.codehaus.mojo.properties;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Collections;
 import java.util.Properties;
 import java.util.UUID;
@@ -47,7 +49,7 @@ class WritePrefixedPropertiesMojoTest {
 
         writePrefixedPropertiesMojo.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
@@ -62,7 +64,7 @@ class WritePrefixedPropertiesMojoTest {
 
         writePrefixedPropertiesMojo.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
@@ -78,7 +80,7 @@ class WritePrefixedPropertiesMojoTest {
 
         writePrefixedPropertiesMojo.execute();
 
-        try (FileReader fr = new FileReader(outputFile)) {
+        try (BufferedReader fr = Files.newBufferedReader(outputFile.toPath(), StandardCharsets.ISO_8859_1)) {
             Properties writtenProperties = new Properties();
             writtenProperties.load(fr);
 
