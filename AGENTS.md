@@ -1,8 +1,5 @@
 # Agent guide for properties-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with five goals in `org.codehaus.mojo.properties`: `read-project-properties`
@@ -18,13 +15,15 @@ what the code and the POMs do not make obvious.
 - `mvn verify` runs Spotless, Checkstyle and the unit tests. On a local build Spotless applies the
   formatting; it also reformats Markdown, so run `mvn spotless:apply` after editing the README or
   this file.
-- The parent, `mojo-parent`, sets `maven.compiler.release` to 8, so main code must use the Java 8
-  API.
+- Use the Java 8 API in main code (`mojo-parent` sets `maven.compiler.release` to 8).
 - The plugin compiles against the Maven 3.9 line (`mavenVersion`) and declares a literal
   `<prerequisites><maven>3.9.0</maven>`; keep the two apart, so raising `mavenVersion` does not
   raise the prerequisite.
 
 ## Unit tests
+
+For property precedence changes, use conflicting values and assert which value a later goal
+receives.
 
 - Unit tests use JUnit 5. File-based tests use `@TempDir`.
 
@@ -54,23 +53,19 @@ what the code and the POMs do not make obvious.
 - `.github/workflows/maven.yml` calls the shared MojoHaus verify workflow from
   `mojohaus/.github`. Branches in this repository build under the push event, so look
   at the push run for a pull request from a same-repository branch.
-- Pull requests are squash- or rebase-merged; merge commits are disabled. Release Drafter builds
-  the release notes from the titles and labels, so the title should describe the change for a
-  user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal, parameter or default: the mojo Javadoc, which becomes the goal page, with `@since`
   set to the version in the release-drafter draft, and the goal list in `src/site/markdown/index.md`.
 - New or changed usage: a section in `src/site/markdown/usage.md`. Only the first plugin snippet
   carries a version, written as `<version><!-- latest release --></version>`; the others leave it
   out, so no example goes stale.
-- A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published
-  page; its URL is linked from elsewhere.
-- The Maven or Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Update the menu in `src/site/site.xml` when pages change. Preserve published URLs.
+- Keep requirements, build and release steps in `README.md`.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
