@@ -335,18 +335,11 @@ class ReadPropertiesMojoTest {
     private File getPropertyFileForTesting(String keyPrefix) throws IOException {
         File f = File.createTempFile("prop-test", ".properties");
         f.deleteOnExit();
-        Writer writer = Files.newBufferedWriter(f.toPath(), StandardCharsets.ISO_8859_1);
-        String prefix = keyPrefix;
-        if (prefix == null) {
-            prefix = "";
-        }
-        try {
+        String prefix = keyPrefix == null ? "" : keyPrefix;
+        try (Writer writer = Files.newBufferedWriter(f.toPath(), StandardCharsets.ISO_8859_1)) {
             writer.write(prefix + "test.property1=value1" + NEW_LINE);
             writer.write(prefix + "test.property2=value2" + NEW_LINE);
             writer.write(prefix + "test.property3=value3" + NEW_LINE);
-            writer.flush();
-        } finally {
-            writer.close();
         }
         return f;
     }
